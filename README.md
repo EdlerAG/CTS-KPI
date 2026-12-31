@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/EdlerAG/CTS-KPI/actions/workflows/tests.yml/badge.svg)](https://github.com/EdlerAG/CTS-KPI/actions/workflows/tests.yml)
 
-A key-value store that keeps working when some of its machines go down. I built it step by step for the distributed systems course at Igor Sikorsky KPI in autumn 2026. A live demo where you can break the nodes yourself is on [edler.pp.ua](https://edler.pp.ua/#storage).
+A key-value store that keeps working when some of its machines go down. I built it step by step for the distributed systems course at Igor Sikorsky KPI in autumn 2026. A live demo where you can break the nodes yourself is on [edler.pp.ua](https://edler.pp.ua/storage/).
 
 ![Grafana dashboard: nine nodes are up, keys are spread over three shards](docs/grafana.png)
 
