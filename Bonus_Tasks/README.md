@@ -1,10 +1,10 @@
-# Бонусні завдання (+15 балів понад основні 60)
+# Бонусні завдання
 
 Усі 3 бонусні завдання реалізовані поверх кластера KV-сховища з Лаб 2–4.
 
 ---
 
-## 1. API Throttling (+5 балів) — [1_api_throttling](file:///D:/Потрібне/5%20курс/ХТС/Bonus_Tasks/1_api_throttling)
+## 1. API Throttling — [1_api_throttling](1_api_throttling)
 - **Серверний ліміт (`server.py`, порт `8001`):** 5 запитів/хв на клієнта, понад квоту — `HTTP 429 Too Many Requests` із заголовком `Retry-After`.
 - **Клієнтська черга (`client_queue.py`):** `ThrottledClient` обмежує власну частоту до 4 запитів/хв і ставить зайві запити в `asyncio.Queue`, щоб ніколи не отримувати `429`.
 - **4 алгоритми в `limiters.py`:**
@@ -15,15 +15,15 @@
 
 **Запуск:**
 ```powershell
-cd "D:\Потрібне\5 курс\ХТС\Bonus_Tasks\1_api_throttling"
-..\..\.venv\Scripts\uvicorn.exe server:app --port 8001
+cd Bonus_Tasks\1_api_throttling
+uvicorn server:app --port 8001
 # В іншому вікні:
-..\..\.venv\Scripts\python.exe client_queue.py
+python client_queue.py
 ```
 
 ---
 
-## 2. Кешуючий шар (+5 балів) — [2_caching_layer](file:///D:/Потрібне/5%20курс/ХТС/Bonus_Tasks/2_caching_layer)
+## 2. Кешуючий шар — [2_caching_layer](2_caching_layer)
 - **Реалізація (`server.py` на порту `8002`, `cache.py`):** LRU + TTL кеш перед координатором для `READ` та `EXISTS` (заголовки `X-Cache: HIT/MISS`, статистика `/cache/stats`) з автоматичною **інвалідацією партиції** на `CREATE` та `DELETE`.
 - **Коли кеш дає виграш:** read-heavy навантаження з локальністю («гарячі ключі» `hot keys`) — дані віддаються з памʼяті за ~1–2 мс без кворумного опитування реплік.
 - **Коли кеш робить гірше:**
@@ -34,29 +34,28 @@ cd "D:\Потрібне\5 курс\ХТС\Bonus_Tasks\1_api_throttling"
 
 **Запуск (при запущеному кластері Лаби 4 на порту `8000`):**
 ```powershell
-cd "D:\Потрібне\5 курс\ХТС\Bonus_Tasks\2_caching_layer"
-..\..\.venv\Scripts\uvicorn.exe server:app --port 8002
+cd Bonus_Tasks\2_caching_layer
+uvicorn server:app --port 8002
 # В іншому вікні:
-..\..\.venv\Scripts\python.exe benchmark_cache.py
+python benchmark_cache.py
 ```
 
 ---
 
-## 3. Чатбот над даними через MCP (+5 балів) — [3_chatbot_mcp](file:///D:/Потрібне/5%20курс/ХТС/Bonus_Tasks/3_chatbot_mcp)
+## 3. Чатбот над даними через MCP — [3_chatbot_mcp](3_chatbot_mcp)
 - **Реалізація (`chatbot.py`):** підключається як реальний MCP-клієнт (`ClientSession` через `stdio`) до MCP-сервера з Лаби 4 ([mcp_server/server.py](file:///D:/Потрібне/5%20курс/ХТС/Lab_4_Monitoring_MCP/mcp_server/server.py)).
 - Підтримує роботу через LLM (`GEMINI_API_KEY`, якщо задано) та вбудований українсько-англійський NLU-парсер (працює навіть офлайн без платного ключа).
 - Кожна відповідь **обовʼязково вказує джерело**: таблицю, ключ, шард, репліку та версію (`version_ts_ns`).
 
 **Запуск (при запущеному кластері Лаби 4):**
 ```powershell
-cd "D:\Потрібне\5 курс\ХТС\Bonus_Tasks\3_chatbot_mcp"
-..\..\.venv\Scripts\python.exe chatbot.py "Який стан кластера?" "Покажи дані для ключа device-1 з таблиці telemetry_demo"
+cd 3_chatbot_mcp
+python chatbot.py "Який стан кластера?" "Покажи дані для ключа device-1 з таблиці telemetry_demo"
 ```
 
 ---
 
 ## Автотести всіх 3 бонусів
 ```powershell
-cd "D:\Потрібне\5 курс\ХТС"
-.\.venv\Scripts\pytest.exe -v Bonus_Tasks\tests\test_bonuses.py
+python -m pytest tests
 ```
